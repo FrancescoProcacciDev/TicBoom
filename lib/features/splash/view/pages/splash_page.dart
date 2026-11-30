@@ -135,10 +135,13 @@ class _BombHero extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Text(
-                  l10n.sistemaInnescoPronto.toUpperCase(),
-                  style: AppTextStyles.labelMono.copyWith(
-                    color: AppColors.primaryFixed,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    l10n.sistemaInnescoPronto.toUpperCase(),
+                    style: AppTextStyles.labelMono.copyWith(
+                      color: AppColors.primaryFixed,
+                    ),
                   ),
                 ),
               ),

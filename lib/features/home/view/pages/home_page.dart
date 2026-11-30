@@ -35,7 +35,12 @@ class HomePage extends StatelessWidget {
           // figlio non-posizionato dello Stack.
           Positioned.fill(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(top: 16 + 64, bottom: 24),
+              // Schivata dell'header overlay: SafeArea del dispositivo +
+              // margine + altezza barra (64), come in impostazioni e setup.
+              padding: EdgeInsets.only(
+                top: MediaQuery.paddingOf(context).top + 16 + 64,
+                bottom: 24,
+              ),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 448),
@@ -43,8 +48,6 @@ class HomePage extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
-                        _PassAndPlayPill(label: l10n.passAndPlayPill),
-                        const SizedBox(height: 8),
                         const _BombHero(),
                         const SizedBox(height: 12),
                         _TitleGroup(l10n: l10n),
@@ -63,48 +66,6 @@ class HomePage extends StatelessWidget {
             right: 0,
             top: 0,
             child: AppHeader(),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Pill "Pass-and-play da tavolo"
-// ---------------------------------------------------------------------------
-
-class _PassAndPlayPill extends StatelessWidget {
-  const _PassAndPlayPill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(999),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow.withValues(alpha: 0.15),
-            offset: const Offset(0, 1),
-            blurRadius: 2,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _PulseDot(size: 6, color: AppColors.primaryContainer),
-          const SizedBox(width: 8),
-          Text(
-            label.toUpperCase(),
-            style: AppTextStyles.labelMono.copyWith(
-              fontSize: 10,
-              color: AppColors.onSurfaceVariant,
-            ),
           ),
         ],
       ),
@@ -146,9 +107,10 @@ class _BombHero extends StatelessWidget {
             ),
           ),
           Positioned(top: 8, child: const BombVector(size: Size(224, 224))),
-          // Badge READY overlay.
+          // Badge READY overlay: cavalca il bordo inferiore della bomba
+          // (bomba 224px da top 8 su hero 268) restando dentro l'hero.
           Positioned(
-            bottom: 8,
+            bottom: 24,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
@@ -448,65 +410,3 @@ class _StatusCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Widget animati privati (loop)
-// ---------------------------------------------------------------------------
-
-/// Puntino con pulse continuo (opacità che respira, `animate-pulse` del
-/// riferimento).
-class _PulseDot extends StatelessWidget {
-  const _PulseDot({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return _LoopAnimationBuilder(
-      duration: const Duration(milliseconds: 2000),
-      builder: (context, value) {
-        return Opacity(
-          opacity: 0.4 + 0.6 * value,
-          child: Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// AnimationController in loop riusato dai widget animati della pagina.
-class _LoopAnimationBuilder extends StatefulWidget {
-  const _LoopAnimationBuilder({required this.duration, required this.builder});
-
-  final Duration duration;
-  final Widget Function(BuildContext context, double value) builder;
-
-  @override
-  State<_LoopAnimationBuilder> createState() => _LoopAnimationBuilderState();
-}
-
-class _LoopAnimationBuilderState extends State<_LoopAnimationBuilder>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: widget.duration,
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) => widget.builder(context, _controller.value),
-    );
-  }
-}

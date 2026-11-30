@@ -122,12 +122,6 @@ abstract class AppLocalizations {
   /// **'Edition'**
   String get edition;
 
-  /// No description provided for @passAndPlayPill.
-  ///
-  /// In it, this message translates to:
-  /// **'Pass-and-play da tavolo'**
-  String get passAndPlayPill;
-
   /// No description provided for @paroleSottoPressione.
   ///
   /// In it, this message translates to:

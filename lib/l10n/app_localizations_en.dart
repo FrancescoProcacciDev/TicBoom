@@ -22,9 +22,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edition => 'Edition';
 
   @override
-  String get passAndPlayPill => 'Table pass-and-play';
-
-  @override
   String get paroleSottoPressione => 'Words under pressure.';
 
   @override

@@ -17,6 +17,9 @@ class CategoriesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // L'altezza della tile segue la scala del testo: a scala 1 è 104, come
+    // da design; con testo ingrandito la card non sfora.
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     return Obx(
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,7 +36,7 @@ class CategoriesSection extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            mainAxisExtent: 104,
+            mainAxisExtent: 104 * textScale,
             children: controller.categorieBuiltIn
                 .map(
                   (categoria) => CategoryCard(

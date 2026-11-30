@@ -33,11 +33,17 @@ class PillButton extends StatelessWidget {
               children: [
                 Icon(icon, size: 18, color: AppColors.primaryContainer),
                 const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: AppTextStyles.labelAction.copyWith(
-                    color: AppColors.onSurface,
-                    fontSize: 13,
+                // Flessibile: con testo ingrandito la pill va a capo (max 2
+                // righe) invece di sforare la larghezza disponibile.
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.labelAction.copyWith(
+                      color: AppColors.onSurface,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],

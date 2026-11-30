@@ -17,6 +17,8 @@ class AppBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final currentLocation = GoRouterState.of(context).matchedLocation;
+    // L'altezza della barra segue la scala del testo: a scala 1 è 64.
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
 
     final items = <_BottomNavItem>[
       _BottomNavItem(
@@ -56,7 +58,7 @@ class AppBottomNav extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 448),
                 child: SizedBox(
-                  height: 64,
+                  height: 64 * textScale,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: items
@@ -104,6 +106,9 @@ class _BottomNavItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Anche la voce scala col testo, per non sforare né in altezza né in
+    // larghezza con label ingrandite.
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     // Voce attiva: solo cambio colore (primary-container), senza scale.
     final color = isActive
         ? AppColors.primaryContainer
@@ -113,8 +118,8 @@ class _BottomNavItemView extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
-        width: 64,
-        height: 64,
+        width: 64 * textScale,
+        height: 64 * textScale,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
