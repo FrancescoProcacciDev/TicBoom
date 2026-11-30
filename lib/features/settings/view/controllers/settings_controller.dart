@@ -4,16 +4,17 @@ import 'package:ticboom/core/game/bgm_service.dart';
 import 'package:ticboom/core/game/sound_fx_service.dart';
 import 'package:ticboom/core/utils/app_key_store.dart';
 
-/// Controller della schermata impostazioni: switch effetti sonori e
-/// vibrazione aptica più slider del volume musica, tutti con persistenza
-/// immediata al tap. Gli effetti sonori sono delegati a SoundFxService e la
-/// musica a BgmService (fonti di verità condivise col gioco); l'aptica usa
-/// una chiave dedicata.
+/// Controller della schermata impostazioni: switch effetti sonori, switch
+/// vibrazione esplosione bomba e slider del volume musica, tutti con
+/// persistenza immediata al tap. Gli effetti sonori sono delegati a
+/// SoundFxService e la musica a BgmService (fonti di verità condivise col
+/// gioco); la vibrazione esplosione usa una chiave dedicata.
 class SettingsController extends GetxController {
   SettingsController() {
     final preferences = Get.find<SharedPreferences>();
-    // Default attivo per l'aptica (chiave assente => on).
-    hapticsOn.value = preferences.getBool(AppKeyStore.hapticsEnabled) ?? true;
+    // Default disattivato per la vibrazione esplosione (chiave assente => off).
+    explosionVibrationOn.value =
+        preferences.getBool(AppKeyStore.explosionVibrationEnabled) ?? false;
   }
 
   /// Stato mute degli effetti sonori (ON nello switch = !muto).
@@ -22,8 +23,9 @@ class SettingsController extends GetxController {
   /// Volume della musica di sottofondo (0-100, 0 = disattivata).
   RxInt get musicVolume => Get.find<BgmService>().volume;
 
-  /// Stato dello switch vibrazione aptica (persistito su hapticsEnabled).
-  final hapticsOn = true.obs;
+  /// Stato dello switch vibrazione esplosione bomba (persistito su
+  /// explosionVibrationEnabled).
+  final explosionVibrationOn = false.obs;
 
   /// Toggle effetti sonori: delega al mute del servizio.
   Future<void> toggleSound() => Get.find<SoundFxService>().toggleSoundFx();
@@ -33,11 +35,14 @@ class SettingsController extends GetxController {
   Future<void> setMusicVolume(int value) =>
       Get.find<BgmService>().setMusicVolume(value);
 
-  /// Toggle vibrazione aptica: persistito; le chiamate passano da
-  /// [AppHaptics], che legge la chiave a ogni colpo.
-  Future<void> toggleHaptics() async {
-    hapticsOn.value = !hapticsOn.value;
+  /// Toggle vibrazione esplosione bomba: persistito; l'esplosione passa da
+  /// [AppVibration], che legge la chiave a ogni colpo.
+  Future<void> toggleExplosionVibration() async {
+    explosionVibrationOn.value = !explosionVibrationOn.value;
     final preferences = Get.find<SharedPreferences>();
-    await preferences.setBool(AppKeyStore.hapticsEnabled, hapticsOn.value);
+    await preferences.setBool(
+      AppKeyStore.explosionVibrationEnabled,
+      explosionVibrationOn.value,
+    );
   }
 }

@@ -343,11 +343,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get musicaSottofondoDesc => 'Tense lounge beat with bpm progression';
 
   @override
-  String get vibrazioneAptica => 'Haptic Vibration';
+  String get vibrazioneEsplosione => 'Explosion Vibration';
 
   @override
-  String get vibrazioneApticaDesc =>
-      'Tactile taps every second and discharge on detonation';
+  String get vibrazioneEsplosioneDesc =>
+      'Device vibration when the bomb explodes';
 
   @override
   String get infoGioco => 'Game Info';

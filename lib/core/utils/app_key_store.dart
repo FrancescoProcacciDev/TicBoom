@@ -5,5 +5,6 @@ abstract final class AppKeyStore {
   static const musicMuted = 'musicMuted';
   static const musicVolume = 'musicVolume';
   static const hapticsEnabled = 'hapticsEnabled';
+  static const explosionVibrationEnabled = 'explosionVibrationEnabled';
   static const customCategories = 'custom_categories';
 }

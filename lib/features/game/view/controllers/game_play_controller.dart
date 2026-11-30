@@ -8,6 +8,7 @@ import 'package:ticboom/core/game/game_service.dart';
 import 'package:ticboom/core/game/game_session.dart';
 import 'package:ticboom/core/game/sound_fx_service.dart';
 import 'package:ticboom/core/routing/app_route.dart';
+import 'package:ticboom/core/utils/app_vibration.dart';
 import 'package:ticboom/features/setup/view/controllers/setup_controller.dart';
 
 /// Controller della partita in corso: gestisce il timer segreto della bomba
@@ -94,6 +95,12 @@ class GamePlayController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  /// Ritardo tra l'avvio confermato del boom e la vibrazione: compensa la
+  /// latenza residua della pipeline audio col player boom in
+  /// PlayerMode.lowLatency, tarata empiricamente a 200 ms su dispositivo
+  /// reale. (Stato precedente: player default + 600 ms tarati a mano.)
+  static const Duration _boomVibrationDelay = Duration(milliseconds: 200);
+
   /// Esplosione: una sola volta per tutta la vita del controller. Il boom
   /// parte subito; dopo una breve attesa deliberata (per far percepire il
   /// boom prima della schermata) si naviga alla fine partita.
@@ -108,7 +115,14 @@ class GamePlayController extends GetxController with WidgetsBindingObserver {
     debugPrint(
       '[boom] explode ${DateTime.now().millisecondsSinceEpoch}',
     );
-    Get.find<SoundFxService>().playExplosion();
+    unawaited(
+      Get.find<SoundFxService>().playExplosion().then(
+        (_) => Future<void>.delayed(
+          _boomVibrationDelay,
+          AppVibration.explosion,
+        ),
+      ),
+    );
     _gameOverNavigation?.cancel();
     _gameOverNavigation = Timer(const Duration(milliseconds: 600), () {
       // TODO(log-timing): log temporaneo di diagnostica latenza, da rimuovere.

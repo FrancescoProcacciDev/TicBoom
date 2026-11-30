@@ -8,7 +8,7 @@ import 'package:ticboom/features/settings/view/controllers/settings_controller.d
 import 'package:ticboom/l10n/app_localizations.dart';
 
 /// Schermata impostazioni replicata dal design reference HTML:
-/// titolo + sottotitolo, sezione "Audio" con 3 switch in card e sezione
+/// titolo + sottotitolo, sezione "Audio" con 2 switch e uno slider in card e sezione
 /// "Info Gioco" con la versione bundle. Gli switch persistono subito al
 /// tap: nessuna CTA di salvataggio. Header condiviso + bottom nav a 2 voci.
 class SettingsPage extends StatelessWidget {
@@ -153,10 +153,10 @@ class _AudioFeedbackSection extends StatelessWidget {
               const _RowDivider(),
               Obx(
                 () => _SettingRow(
-                  title: l10n.vibrazioneAptica,
-                  subtitle: l10n.vibrazioneApticaDesc,
-                  value: controller.hapticsOn.value,
-                  onChanged: (_) => controller.toggleHaptics(),
+                  title: l10n.vibrazioneEsplosione,
+                  subtitle: l10n.vibrazioneEsplosioneDesc,
+                  value: controller.explosionVibrationOn.value,
+                  onChanged: (_) => controller.toggleExplosionVibration(),
                 ),
               ),
             ],

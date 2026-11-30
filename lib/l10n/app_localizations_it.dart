@@ -346,11 +346,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Beat lounge di tensione con progressione bpm';
 
   @override
-  String get vibrazioneAptica => 'Vibrazione Aptica';
+  String get vibrazioneEsplosione => 'Vibrazione Esplosione';
 
   @override
-  String get vibrazioneApticaDesc =>
-      'Colpi tattili ad ogni secondo e scarica al detonare';
+  String get vibrazioneEsplosioneDesc =>
+      'Vibrazione del dispositivo all\'esplosione della bomba';
 
   @override
   String get infoGioco => 'Info Gioco';

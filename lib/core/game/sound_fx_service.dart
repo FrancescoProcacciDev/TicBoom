@@ -61,6 +61,9 @@ class SoundFxService extends GetxService {
       await oldBoom.dispose();
     }
     final player = AudioPlayer();
+    // Low latency (SoundPool su Android): va impostato PRIMA di setSource,
+    // che è il punto in cui il wrapper nativo sceglie il player sottostante.
+    await player.setPlayerMode(PlayerMode.lowLatency);
     _boomPlayer = player;
     // Il contesto va impostato prima di setSource/resume per essere
     // efficace fin dall'avvio della riproduzione.
@@ -100,6 +103,7 @@ class SoundFxService extends GetxService {
     } else {
       final fallback = AudioPlayer();
       _boomPlayer = fallback;
+      await fallback.setPlayerMode(PlayerMode.lowLatency);
       await fallback.setAudioContext(_boomAudioContext);
       await fallback.play(AssetSource('sounds/explosion.mp3'));
       debugPrint(

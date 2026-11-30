@@ -734,17 +734,17 @@ abstract class AppLocalizations {
   /// **'Beat lounge di tensione con progressione bpm'**
   String get musicaSottofondoDesc;
 
-  /// No description provided for @vibrazioneAptica.
+  /// No description provided for @vibrazioneEsplosione.
   ///
   /// In it, this message translates to:
-  /// **'Vibrazione Aptica'**
-  String get vibrazioneAptica;
+  /// **'Vibrazione Esplosione'**
+  String get vibrazioneEsplosione;
 
-  /// No description provided for @vibrazioneApticaDesc.
+  /// No description provided for @vibrazioneEsplosioneDesc.
   ///
   /// In it, this message translates to:
-  /// **'Colpi tattili ad ogni secondo e scarica al detonare'**
-  String get vibrazioneApticaDesc;
+  /// **'Vibrazione del dispositivo all\'esplosione della bomba'**
+  String get vibrazioneEsplosioneDesc;
 
   /// No description provided for @infoGioco.
   ///
