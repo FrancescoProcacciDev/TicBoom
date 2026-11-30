@@ -14,8 +14,8 @@ abstract final class AppVibration {
   static const _defaultEnabled = false;
 
   /// Vibrazione lunga "da esplosione":
-  /// - Android con controllo ampiezza: pattern 600ms intenso, pausa 150ms,
-  ///   300ms medi.
+  /// - Android con controllo ampiezza: pattern 700ms intenso, pausa 150ms,
+  ///   400ms medi.
   /// - Android senza controllo ampiezza: stesso pattern senza intensità.
   /// - iOS (pattern e intensità non supportati dal pacchetto): sequenza
   ///   simulata di 3 vibrazioni brevi ravvicinate, ~1.2s percepiti.
@@ -32,20 +32,20 @@ abstract final class AppVibration {
     final hasAmplitudeControl = await Vibration.hasAmplitudeControl();
     if (hasAmplitudeControl) {
       await Vibration.vibrate(
-        pattern: const [0, 600, 150, 300],
+        pattern: const [0, 700, 150, 400],
         intensities: const [0, 255, 0, 160],
       );
       return;
     }
     if (Platform.isIOS) {
       await Vibration.vibrate();
-      await Future<void>.delayed(const Duration(milliseconds: 600));
+      await Future<void>.delayed(const Duration(milliseconds: 700));
       await Vibration.vibrate();
-      await Future<void>.delayed(const Duration(milliseconds: 400));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
       await Vibration.vibrate();
       return;
     }
-    await Vibration.vibrate(pattern: const [0, 600, 150, 300]);
+    await Vibration.vibrate(pattern: const [0, 700, 150, 400]);
   }
 
   /// True se lo switch "Vibrazione Esplosione Bomba" è attivo. Lettura
