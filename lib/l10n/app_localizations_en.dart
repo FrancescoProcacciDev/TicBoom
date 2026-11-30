@@ -249,6 +249,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The algorithm computes a secret duration every round.';
 
   @override
+  String get timerDetonatore => 'Detonator Timer';
+
+  @override
+  String get detonatoreCorto => 'Short';
+
+  @override
+  String get detonatoreClassico => 'Classic';
+
+  @override
   String get iniziaPartita => 'START MATCH';
 
   @override

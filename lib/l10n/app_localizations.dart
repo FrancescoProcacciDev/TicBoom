@@ -554,6 +554,24 @@ abstract class AppLocalizations {
   /// **'L\'algoritmo calcola una durata segreta ad ogni turno.'**
   String get detonatoreDescrizione;
 
+  /// No description provided for @timerDetonatore.
+  ///
+  /// In it, this message translates to:
+  /// **'Timer detonatore'**
+  String get timerDetonatore;
+
+  /// No description provided for @detonatoreCorto.
+  ///
+  /// In it, this message translates to:
+  /// **'Corto'**
+  String get detonatoreCorto;
+
+  /// No description provided for @detonatoreClassico.
+  ///
+  /// In it, this message translates to:
+  /// **'Classico'**
+  String get detonatoreClassico;
+
   /// No description provided for @iniziaPartita.
   ///
   /// In it, this message translates to:

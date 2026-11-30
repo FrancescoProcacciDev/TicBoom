@@ -250,6 +250,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'algoritmo calcola una durata segreta ad ogni turno.';
 
   @override
+  String get timerDetonatore => 'Timer detonatore';
+
+  @override
+  String get detonatoreCorto => 'Corto';
+
+  @override
+  String get detonatoreClassico => 'Classico';
+
+  @override
   String get iniziaPartita => 'INIZIA PARTITA';
 
   @override
