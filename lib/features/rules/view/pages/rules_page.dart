@@ -126,8 +126,6 @@ class RulesPage extends StatelessWidget {
                           controller: controller,
                           label: l10n.hoCapitoIniziamo,
                         ),
-                        const SizedBox(height: 8),
-                        _EstimatedTimeFooter(l10n: l10n),
                       ],
                     ),
                   ),
@@ -640,37 +638,6 @@ class _UnderstoodCtaState extends State<_UnderstoodCta> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _EstimatedTimeFooter extends StatelessWidget {
-  const _EstimatedTimeFooter({required this.l10n});
-
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          width: 6,
-          height: 6,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.outline,
-          ),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          l10n.tempoStimatoRound.toUpperCase(),
-          style: AppTextStyles.labelMono.copyWith(
-            fontSize: 10,
-            color: AppColors.outline,
-          ),
-        ),
-      ],
     );
   }
 }

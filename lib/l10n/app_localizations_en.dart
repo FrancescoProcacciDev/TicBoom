@@ -87,9 +87,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hoCapitoIniziamo => 'Got it, let\'s start!';
 
   @override
-  String get tempoStimatoRound => 'Estimated time per round: ~45s';
-
-  @override
   String get navLobby => 'Lobby';
 
   @override
@@ -183,7 +180,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoriaPersonalizzata => 'Custom category';
 
   @override
-  String get categoriaPersonalizzataDesc => 'Add your own terms or house rules';
+  String get categoriaPersonalizzataDesc =>
+      'Add your own custom category with your questions';
 
   @override
   String get categoriePersonalizzate => 'Custom categories';
@@ -249,7 +247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerDetonatore => 'Detonator Timer';
 
   @override
-  String get detonatoreCorto => 'Short';
+  String get detonatoreCorto => 'Brief';
 
   @override
   String get detonatoreClassico => 'Classic';
@@ -305,7 +303,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bombaEsplosaMessaggio => 'The bomb exploded in your hands!';
 
   @override
-  String get sconfittaDelRound => 'Round lost';
+  String get sconfittaDelRound => 'Defeat';
 
   @override
   String get haiIlTelefonoInMano => 'You were holding the phone!';
@@ -343,10 +341,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get effettiSonoriDesc => 'Ticking and high-dynamic explosion sound';
 
   @override
-  String get musicaSottofondo => 'Background Music';
-
-  @override
-  String get musicaSottofondoDesc => 'Tense lounge beat with bpm progression';
+  String get musicaSottofondo => 'Game Music';
 
   @override
   String get vibrazioneEsplosione => 'Explosion Vibration';
@@ -359,10 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get infoGioco => 'Game Info';
 
   @override
-  String get versioneBundle => 'Bundle Version';
-
-  @override
-  String get versioneBundleDesc => 'Minimal detonator architecture';
+  String get versioneBundle => 'App Version';
 
   @override
   String get versioneBundleTag => 'v1.0.0';

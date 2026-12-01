@@ -87,9 +87,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hoCapitoIniziamo => 'Ho capito, iniziamo!';
 
   @override
-  String get tempoStimatoRound => 'Tempo stimato per round: ~45s';
-
-  @override
   String get navLobby => 'Lobby';
 
   @override
@@ -184,7 +181,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get categoriaPersonalizzataDesc =>
-      'Aggiungi i tuoi lemmi o regole del gruppo';
+      'Aggiungi la tua categoria personalizzata con le tue domande';
 
   @override
   String get categoriePersonalizzate => 'Categorie personalizzate';
@@ -250,7 +247,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get timerDetonatore => 'Timer detonatore';
 
   @override
-  String get detonatoreCorto => 'Corto';
+  String get detonatoreCorto => 'Breve';
 
   @override
   String get detonatoreClassico => 'Classico';
@@ -306,7 +303,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bombaEsplosaMessaggio => 'La bomba è esplosa tra le tue mani!';
 
   @override
-  String get sconfittaDelRound => 'Sconfitta del round';
+  String get sconfittaDelRound => 'Sconfitta';
 
   @override
   String get haiIlTelefonoInMano => 'Hai il telefono in mano!';
@@ -345,11 +342,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Suono ticchettio ed esplosione ad alta dinamica';
 
   @override
-  String get musicaSottofondo => 'Musica di Sottofondo';
-
-  @override
-  String get musicaSottofondoDesc =>
-      'Beat lounge di tensione con progressione bpm';
+  String get musicaSottofondo => 'Musica di Gioco';
 
   @override
   String get vibrazioneEsplosione => 'Vibrazione Esplosione';
@@ -362,10 +355,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get infoGioco => 'Info Gioco';
 
   @override
-  String get versioneBundle => 'Versione Bundle';
-
-  @override
-  String get versioneBundleDesc => 'Architettura Minimal detonatore';
+  String get versioneBundle => 'Versione App';
 
   @override
   String get versioneBundleTag => 'v1.0.0';

@@ -250,13 +250,6 @@ class _MusicVolumeRow extends StatelessWidget {
               color: AppColors.onSurface,
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            l10n.musicaSottofondoDesc,
-            style: AppTextStyles.caption.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
           const SizedBox(height: 10),
           _SettingsSlider(
             value: controller.musicVolume.value,
@@ -457,13 +450,6 @@ class _GameInfoSection extends StatelessWidget {
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.w500,
                         color: AppColors.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.versioneBundleDesc,
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.onSurfaceVariant,
                       ),
                     ),
                   ],

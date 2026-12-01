@@ -242,12 +242,6 @@ abstract class AppLocalizations {
   /// **'Ho capito, iniziamo!'**
   String get hoCapitoIniziamo;
 
-  /// No description provided for @tempoStimatoRound.
-  ///
-  /// In it, this message translates to:
-  /// **'Tempo stimato per round: ~45s'**
-  String get tempoStimatoRound;
-
   /// No description provided for @navLobby.
   ///
   /// In it, this message translates to:
@@ -431,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoriaPersonalizzataDesc.
   ///
   /// In it, this message translates to:
-  /// **'Aggiungi i tuoi lemmi o regole del gruppo'**
+  /// **'Aggiungi la tua categoria personalizzata con le tue domande'**
   String get categoriaPersonalizzataDesc;
 
   /// No description provided for @categoriePersonalizzate.
@@ -557,7 +551,7 @@ abstract class AppLocalizations {
   /// No description provided for @detonatoreCorto.
   ///
   /// In it, this message translates to:
-  /// **'Corto'**
+  /// **'Breve'**
   String get detonatoreCorto;
 
   /// No description provided for @detonatoreClassico.
@@ -665,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @sconfittaDelRound.
   ///
   /// In it, this message translates to:
-  /// **'Sconfitta del round'**
+  /// **'Sconfitta'**
   String get sconfittaDelRound;
 
   /// No description provided for @haiIlTelefonoInMano.
@@ -737,14 +731,8 @@ abstract class AppLocalizations {
   /// No description provided for @musicaSottofondo.
   ///
   /// In it, this message translates to:
-  /// **'Musica di Sottofondo'**
+  /// **'Musica di Gioco'**
   String get musicaSottofondo;
-
-  /// No description provided for @musicaSottofondoDesc.
-  ///
-  /// In it, this message translates to:
-  /// **'Beat lounge di tensione con progressione bpm'**
-  String get musicaSottofondoDesc;
 
   /// No description provided for @vibrazioneEsplosione.
   ///
@@ -767,14 +755,8 @@ abstract class AppLocalizations {
   /// No description provided for @versioneBundle.
   ///
   /// In it, this message translates to:
-  /// **'Versione Bundle'**
+  /// **'Versione App'**
   String get versioneBundle;
-
-  /// No description provided for @versioneBundleDesc.
-  ///
-  /// In it, this message translates to:
-  /// **'Architettura Minimal detonatore'**
-  String get versioneBundleDesc;
 
   /// No description provided for @versioneBundleTag.
   ///
