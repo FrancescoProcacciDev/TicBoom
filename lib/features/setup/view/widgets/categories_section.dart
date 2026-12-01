@@ -14,12 +14,18 @@ class CategoriesSection extends StatelessWidget {
 
   final SetupController controller;
 
+  /// Card con selezione e toggle delegati al controller.
+  Widget _card(SetupController controller, String categoria) {
+    return CategoryCard(
+      categoria: categoria,
+      isSelected: controller.isSelected(categoria),
+      onTap: () => controller.toggleCategory(categoria),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // L'altezza della tile segue la scala del testo: a scala 1 è 104, come
-    // da design; con testo ingrandito la card non sfora.
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
     return Obx(
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,23 +35,35 @@ class CategoriesSection extends StatelessWidget {
             style: AppTextStyles.titleCard.copyWith(color: AppColors.onSurface),
           ),
           const SizedBox(height: 12),
-          GridView.count(
-            padding: EdgeInsets.zero,
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            mainAxisExtent: 104 * textScale,
-            children: controller.categorieBuiltIn
-                .map(
-                  (categoria) => CategoryCard(
-                    categoria: categoria,
-                    isSelected: controller.isSelected(categoria),
-                    onTap: () => controller.toggleCategory(categoria),
+          // Card ad altezza intrinseca, composte a coppie: le due card di
+          // ogni riga sono alte uguali (IntrinsicHeight + stretch) e
+          // l'altezza segue il contenuto, senza overflow a qualsiasi
+          // scala del testo.
+          Column(
+            children: [
+              for (var i = 0; i < controller.categorieBuiltIn.length; i += 2) ...[
+                if (i > 0) const SizedBox(height: 12),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _card(controller, controller.categorieBuiltIn[i]),
+                      ),
+                      if (i + 1 < controller.categorieBuiltIn.length) ...[
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _card(
+                            controller,
+                            controller.categorieBuiltIn[i + 1],
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                )
-                .toList(growable: false),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 16),
           Wrap(

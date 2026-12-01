@@ -11,12 +11,12 @@ class CategoryIconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
         shape: BoxShape.circle,
       ),
-      child: Icon(icon, size: 16, color: color),
+      child: Icon(icon, size: 14, color: color),
     );
   }
 }

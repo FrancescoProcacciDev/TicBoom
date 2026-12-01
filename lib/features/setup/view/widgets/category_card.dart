@@ -39,6 +39,11 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // Bump del font solo alla scala normale: con testo ingrandito
+    // dall'utente (accessibilità) si resta al baseline 12 per non
+    // peggiorare gli a-capo delle etichette lunghe.
+    final isNormalScale = MediaQuery.textScalerOf(context).scale(1) <= 1.0;
+    final labelFontSize = isNormalScale ? 14.0 : 12.0;
     final (icon, color) = CategoryStyle.visualFor(categoria);
 
     return Material(
@@ -50,7 +55,7 @@ class CategoryCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             // Tinta leggera del colore della categoria quando selezionata.
             color: isSelected
@@ -74,12 +79,13 @@ class CategoryCard extends StatelessWidget {
                     Icon(Icons.check_circle, size: 18, color: color),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
                 _label(l10n).toUpperCase(),
-                maxLines: 2,
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.labelPill.copyWith(
+                  fontSize: labelFontSize,
                   color: isSelected
                       ? AppColors.onSurface
                       : AppColors.onSurfaceVariant,
