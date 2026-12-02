@@ -19,6 +19,9 @@ class SplashPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<SplashController>();
+    // Il controller usa questo context per i task che richiedono
+    // AppLocalizations (Get.context è null: MaterialApp.router, non GetMaterialApp).
+    controller.attachSplashContext(context);
 
     return Scaffold(
       backgroundColor: AppColors.surface,

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -41,6 +40,34 @@ class SplashController extends GetxController {
   late final DateTime _startedAt;
   Timer? _safetyTimer;
 
+  /// Context della pagina splash, allegato dal widget al primo build: serve
+  /// ai task di avvio che devono risolvere AppLocalizations (Get.context è
+  /// null perché l'app usa MaterialApp.router, non GetMaterialApp).
+  final Completer<BuildContext> _splashContext = Completer<BuildContext>();
+  BuildContext? _splashContextValue;
+
+  /// Registra il BuildContext della pagina splash (idempotente).
+  void attachSplashContext(BuildContext context) {
+    if (_splashContext.isCompleted) {
+      return;
+    }
+    _splashContextValue = context;
+    _splashContext.complete(context);
+  }
+
+  /// Attende il context della splash con timeout: se non arriva in tempo, il
+  /// task l10n viene saltato in silenzio e lo splash prosegue.
+  Future<BuildContext?> _waitForSplashContext() async {
+    if (_splashContext.isCompleted) {
+      return _splashContextValue;
+    }
+    try {
+      return await _splashContext.future.timeout(const Duration(seconds: 5));
+    } on TimeoutException {
+      return null;
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
@@ -74,9 +101,14 @@ class SplashController extends GetxController {
     }
     percent.value = _stepPercents[1];
 
-    // Task 3 (~20%): verifica risorse localizzate.
+    // Task 3 (~20%): verifica risorse localizzate. Il context arriva dalla
+    // pagina via [attachSplashContext]; se non arriva entro 5s il task viene
+    // saltato in silenzio e lo splash prosegue come prima.
     try {
-      await _verifyLocalizedResources();
+      final context = await _waitForSplashContext();
+      if (context != null && context.mounted) {
+        await _verifyLocalizedResources(context);
+      }
     } catch (e, s) {
       _logStepFailure('risorse localizzate', e, s);
     }
@@ -130,30 +162,13 @@ class SplashController extends GetxController {
 
   /// Task 3 (~20%): verifica che le risorse localizzate siano risolvibili.
   ///
-  /// Prima via rootBundle (gli .arb in lib/l10n NON sono asset bundle: il
-  /// pubspec dichiara solo assets/images/, quindi il tentativo diretto
-  /// fallisce e si logga), poi — fallback reale — verificando a runtime che
-  /// AppLocalizations risolva una chiave usata dalla splash.
-  Future<void> _verifyLocalizedResources() async {
-    try {
-      final raw = await rootBundle.loadString('lib/l10n/app_it.arb');
-      final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      if (decoded.containsKey('loadingFuse')) {
-        debugPrint('Splash: app_it.arb valido, chiavi l10n presenti.');
-        return;
-      }
-    } catch (e) {
-      // Atteso: gli .arb non sono asset bundle; si prosegue col fallback.
-      debugPrint(
-        'Splash: app_it.arb non è un asset bundle ($e); '
-        'verifica via AppLocalizations.',
-      );
-    }
-
+  /// Verifica a runtime che AppLocalizations risolva una chiave usata dalla
+  /// splash, usando il context allegato dalla pagina.
+  Future<void> _verifyLocalizedResources(BuildContext context) async {
     await WidgetsBinding.instance.endOfFrame;
-    final context = Get.context;
-    if (context == null || !context.mounted) {
-      throw StateError('Contesto non pronto per AppLocalizations.');
+    if (!context.mounted) {
+      debugPrint('Splash: context non montato, verifica l10n saltata.');
+      return;
     }
     final l10n = AppLocalizations.of(context);
     if (l10n.loadingFuse.isEmpty) {
@@ -171,7 +186,7 @@ class SplashController extends GetxController {
   ///   di visibilità del brand, così la splash non lampeggia se i task reali
   ///   finiscono prima (task di "margin/buffer" dichiarato).
   Future<void> _warmUpHomeResources() async {
-    final context = Get.context;
+    final context = _splashContextValue;
     if (context != null && context.mounted) {
       await precacheImage(
         const AssetImage('assets/images/logo.jpg'),

@@ -59,6 +59,7 @@ class TicboomApp extends StatelessWidget {
     return Obx(
       () => MaterialApp.router(
         title: config.displayName,
+        debugShowCheckedModeBanner: false,
         theme: AppBaseTheme.light,
         darkTheme: AppBaseTheme.dark,
         themeMode: themeController.themeMode.value,
