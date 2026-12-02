@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:ticboom/core/game/timer_range.dart';
 import 'package:ticboom/core/styles/app_colors.dart';

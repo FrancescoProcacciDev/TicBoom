@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Palette replicata dal design reference HTML (tailwind.config).
 /// Scheme scuro antracite/carbone + accento giallo ambra "party".

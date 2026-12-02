@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Icona della categoria nel cerchietto tinta: linguaggio condiviso dalle
 /// card della griglia e dalle righe delle categorie personalizzate.
