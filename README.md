@@ -19,7 +19,7 @@ L'app è **100% offline**: nessun backend, nessun account, nessuna telemetria. L
 | Test automatici | **Assenti** (nessuna directory `test/`) |
 | CI/CD | **Assente** |
 | Licenza | **Assente** (nessun file `LICENSE`) |
-| Static analysis | 0 error, 0 warning, 48 info (45 deprecazioni + 3 `prefer_initializing_formals`, vedi §14) |
+| Static analysis | 0 error, 0 warning, 5 info (3 `prefer_initializing_formals` + 2 deprecazioni nel file generato l10n, vedi §14) |
 | Branch di lavoro corrente | `dev` |
 
 > **Attenzione**: questo documento descrive lo stato attuale, non una visione di progetto. Diverse sezioni marcate come *non attivo* o *debito noto* (§13) sono codice presente ma non raggiungibile dall'utente.
@@ -38,6 +38,7 @@ L'app è **100% offline**: nessun backend, nessun account, nessuna telemetria. L
 | Navigazione | go_router | `^18.1.4` |
 | Persistenza locale | shared_preferences | `^2.5.6` |
 | Audio | audioplayers | `^6.4.0` |
+| Vibrazione (esplosione e haptics di gioco) | vibration | `^3.2.1` |
 | Networking (predisposto, non usato) | dio | `^5.11.1` |
 | Localizzazione | flutter_localizations + intl | intl `^0.20.3` |
 | Font | google_fonts | `^9.0.0` |
@@ -50,6 +51,7 @@ L'app è **100% offline**: nessun backend, nessun account, nessuna telemetria. L
 | Lint | flutter_lints | `^6.0.0` |
 | Icone app | flutter_launcher_icons | `^0.14.4` |
 | Splash nativo | flutter_native_splash | `^2.4.8` |
+| Icone Cupertino | cupertino_icons | `^1.0.8` |
 
 ### Toolchain native
 
@@ -82,6 +84,7 @@ fvm flutter run --target lib/entrypoints/dev/main.dart
 
 ```bash
 fvm flutter analyze                                    # analisi statica
+fvm flutter gen-l10n                                   # rigenera lib/l10n/app_localizations*.dart dagli .arb (eseguito anche dalle build)
 fvm flutter test                                       # (non esistono test: "Test directory \"test\" not found.")
 fvm flutter run -t lib/entrypoints/dev/main.dart        # entrypoint di sviluppo
 fvm flutter run -t lib/entrypoints/test/main.dart       # entrypoint di test
@@ -293,7 +296,7 @@ Tutto lo stato persistente è in **SharedPreferences**. Le chiavi sono centraliz
 | `soundFxMuted` | bool | Muto effetti sonori |
 | `musicMuted` | bool | Solo per **migrazione legacy** → `musicVolume = 0` |
 | `musicVolume` | int | Volume musica 0–100 (default 50), step 5 |
-| `hapticsEnabled` | bool | Vibrazione aptica (default attiva) |
+| `explosionVibrationEnabled` | bool | Vibrazione all'esplosione |
 | `custom_categories` | String | JSON `{categoria: [domande]}` |
 
 Non esistono chiavi per lingua, punteggi, record o progressi.
@@ -308,7 +311,7 @@ La pagina `/app-settings` ha due sezioni, **"Audio & Feedback"** e **"Info Gioco
 | --- | --- | --- |
 | Effetti sonori | switch on/off | `SoundFxService.toggleSoundFx` → chiave `soundFxMuted`. Il volume degli SFX **non è regolabile** |
 | Volume musica | slider 0–100, step 5 | `musicVolume`; volume 0 = disattivata, altrimenti ripresa dalla posizione di pausa. Applicato live |
-| Vibrazione aptica | switch on/off | `hapticsEnabled`, letto da `AppHaptics` a ogni colpo |
+| Vibrazione Esplosione | switch on/off | `explosionVibrationEnabled`; la vibrazione è applicata da `AppVibration` (pacchetto `vibration`) all'esplosione |
 | Versione Bundle | riga informativa | Valore **statico** `v1.0.0` preso dalle stringhe l10n, **non** da `package_info_plus` |
 
 ---
@@ -343,7 +346,9 @@ Due `AudioPlayer` separati (tick e boom).
 
 ### Haptics
 
-`AppHaptics` (`lib/core/utils/app_haptics.dart`) legge `hapticsEnabled` a ogni colpo. Usato sulla CTA della home e sulla CTA delle regole.
+`AppHaptics` (`lib/core/utils/app_haptics.dart`) legge `hapticsEnabled` a ogni colpo. Usato sulla CTA della home e sulla CTA delle regole. Attenzione: la chiave `hapticsEnabled` è **ancora letta** da `lib/core/game/app_haptics.dart:32`, ma **nessuna UI la scrive più**: resta quindi ai valori di default o a quelli eventualmente già presenti nello store.
+
+La vibrazione dell'**esplosione** è invece gestita da `AppVibration` (`lib/core/utils/app_vibration.dart`, pacchetto `vibration`) sulla chiave `explosionVibrationEnabled` (vedi §10).
 
 ---
 
@@ -369,6 +374,7 @@ Due `AudioPlayer` separati (tick e boom).
 - `l10n.yaml`: `arb-dir: lib/l10n`, **template = `app_it.arb`** (l'italiano è la lingua di riferimento), `app_en.arb` secondaria, classe generata `AppLocalizations`
 - Il locale dell'app è quello **del dispositivo**: non c'è selettore di lingua in-app
 - La lingua delle **domande** segue la stessa regola (vedi §8)
+- **Nota sui delegate**: `flutter gen-l10n` continua a generare nel file `app_localizations.dart` i delegate *legacy* (deprecati) da `flutter_localizations`, perché il template del toolchain non è ancora allineato. La lista effettivamente usata in produzione è fornita in `lib/app.dart:67-71`: `AppLocalizations.delegate` + `GlobalMaterialLocalizations.delegates` del pacchetto `material_ui`, che supportano nativamente `it` e `en`. Da rivisitare quando il toolchain aggiornerà il template.
 
 ---
 
@@ -448,18 +454,16 @@ Per riattivare la feature: rimuovere la scrittura in `app.dart:22-27` e verifica
 ### Analisi statica
 
 ```
-fvm flutter analyze
-→ 48 issues found (ran in 22.4s)
-→ 0 error, 0 warning, 48 info
+fvm flutter analyze   # Flutter 3.50.0
+→ 0 error, 0 warning, 5 info
 ```
 
 | Info | Occorrenze | Causa |
 | --- | --- | --- |
-| `deprecated_member_use` | 43 | `import 'package:flutter/material.dart'` deprecato: la migrazione verso il pacchetto `material_ui` **non è stata completata** in quasi tutti i file UI (da `lib/app.dart:3` a `lib/features/...`, `lib/entrypoints/*/main.dart`, `lib/core/styles/*`, `lib/core/routing/*`) |
-| `deprecated_member_use` | 2 | `GlobalMaterialLocalizations` e `GlobalCupertinoLocalizations` deprecati (`lib/l10n/app_localizations.dart:90-91`) |
-| `prefer_initializing_formals` | 3 | `theme_controller.dart:10`, `onboarding_controller.dart:9-10` |
+| `prefer_initializing_formals` | 3 | `lib/core/view/controllers/theme_controller.dart:10`; `lib/features/onboarding/view/controllers/onboarding_controller.dart:9-10` |
+| `deprecated_member_use` | 2 | `GlobalMaterialLocalizations` e `GlobalCupertinoLocalizations` deprecati in `lib/l10n/app_localizations.dart:90-91`, file **generato** da `flutter gen-l10n` |
 
-Il codice è quindi **pulito a livello errori e warning**: il debito principale è la migrazione `material.dart` → `material_ui` (43 delle 48 info); le altre 5 info sono 2 deprecazioni di localizzazione e 3 `prefer_initializing_formals`.
+Il codice è **pulito a livello di errori e warning**. La migrazione da `package:flutter/material.dart` a `package:material_ui/material_ui.dart` è **completata**: 43 file su 43 (unico residuo un import **commentato** in `lib/features/setup/view/widgets/players_card.dart:5`). Le uniche deprecazioni rimaste sono nel file generato `app_localizations.dart:90-91` — delegate legacy di `flutter_localizations` — e **non sono correggibili a mano**: si risolveranno quando il toolchain di gen-l10n aggiornerà il template. Nel frattempo l'app le aggira fornendo i delegate di `material_ui` in `lib/app.dart:67-71` (vedi §12).
 
 ### Test
 
@@ -542,7 +546,8 @@ Linee guida per chi (o per un agente AI) modifica il codice.
 | `lib/core/questions/data/questions_asset_loader.dart` | Caricamento degli asset JSON per lingua |
 | `lib/core/questions/data/repo_impl/questions_repository_impl.dart` | Built-in in memoria + custom persistite, CRUD |
 | `lib/core/utils/app_key_store.dart` | Chiavi di persistenza centralizzate |
-| `lib/core/utils/app_haptics.dart` | Vibrazione aptica condizionata dalle impostazioni |
+| `lib/core/utils/app_haptics.dart` | Vibrazione aptica di gioco: legge `hapticsEnabled`, ma nessuna UI governa più la chiave (valori di default/store preesistenti) |
+| `lib/core/utils/app_vibration.dart` | Vibrazione dell'esplosione, governata da `explosionVibrationEnabled` (pacchetto `vibration`) |
 | `lib/core/styles/app_colors.dart` | Palette |
 | `lib/core/styles/app_base_theme.dart` | ThemeData light/dark |
 | `lib/core/styles/app_text_styles.dart` | Stili di testo e font Google |
