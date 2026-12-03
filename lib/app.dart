@@ -3,6 +3,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ticboom/core/bindings/core_bindings.dart';
@@ -14,6 +15,11 @@ import 'package:ticboom/core/view/controllers/theme_controller.dart';
 import 'package:ticboom/l10n/app_localizations.dart';
 
 Future<void> bootstrapApp({required AppConfig config}) async {
+  // I font Space Grotesk / Geist sono in bundle in assets/fonts: il fetch
+  // runtime da fonts.gstatic.com è disabilitato, così l'app resta
+  // completamente offline (tipografia inclusa).
+  GoogleFonts.config.allowRuntimeFetching = false;
+
   final preferences = await SharedPreferences.getInstance();
   final builtInQuestions = await QuestionsAssetLoader.load(
     languageCode: _risolviLinguaDomandi(),
