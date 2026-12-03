@@ -57,7 +57,7 @@ L'app è **100% offline**: nessun backend, nessun account, nessuna telemetria. L
 
 | Piattaforma | Dettaglio |
 | --- | --- |
-| Android | Gradle `9.5.0`, Android Gradle Plugin `9.3.1`, Kotlin `2.4.20`, Java/JVM `17`, `applicationId` = `com.example.ticboom` (`android/app/build.gradle.kts`) |
+| Android | Gradle `9.5.0`, Android Gradle Plugin `9.3.1`, Kotlin `2.4.20`, Java/JVM `17`, `applicationId` = `com.francescoprocaccidev.ticboom` (`android/app/build.gradle.kts`) |
 | iOS | Xcode, `CFBundleDisplayName` = `Ticboom`, bundle id `io.flutter.flutter.app` (`ios/Runner/Info.plist`) |
 | Editor | VS Code con `.vscode/launch.json` (3 configurazioni: dev / test / prod) e `dart.flutterSdkPath` = `.fvm/versions/3.50.0` |
 
@@ -89,12 +89,20 @@ fvm flutter test                                       # (non esistono test: "Te
 fvm flutter run -t lib/entrypoints/dev/main.dart        # entrypoint di sviluppo
 fvm flutter run -t lib/entrypoints/test/main.dart       # entrypoint di test
 fvm flutter run -t lib/entrypoints/prod/main.dart       # entrypoint di produzione
-fvm flutter build apk --release                        # build Android release
+fvm flutter build appbundle --release --target lib/entrypoints/prod/main.dart   # AAB firmato per Play Store
 fvm flutter build ios --release                        # build iOS release
 fvm flutter pub outdated                               # dipendenze obsolete
 ```
 
-> **Attenzione — build release Android**: in `android/app/build.gradle.kts` la configurazione release è firmata con la **chiave debug** (TODO esistente nel file). Non pubblicare su store senza sostituire la chiave.
+> **Nota — firma release Android**: la build release è firmata con il keystore `android/app/ticboom-release-key.jks`, configurato via `android/key.properties` (fuori dal versionamento). **Non perdere né il keystore né la password**: senza di essi non è più possibile pubblicare aggiornamenti dell'app.
+
+### Build per Play Store
+
+```bash
+fvm flutter build appbundle --release --target lib/entrypoints/prod/main.dart
+```
+
+Il bundle firmato viene generato in `build/app/outputs/bundle/release/app-release.aab`. È il file da caricare su Google Play Console (testing interno o produzione). Per una nuova release, incrementare prima la versione in `pubspec.yaml` (es. `1.0.0+2`).
 
 ---
 
