@@ -1,4 +1,4 @@
-package com.example.ticboom
+package com.francescoprocaccidev.ticboom
 
 import io.flutter.embedding.android.FlutterActivity
 
