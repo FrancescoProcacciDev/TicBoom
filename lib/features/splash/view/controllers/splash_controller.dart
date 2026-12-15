@@ -15,9 +15,10 @@ import 'package:ticboom/l10n/app_localizations.dart';
 /// La barra non è un timer finto: il progresso sale solo quando un task di
 /// avvio vero viene completato (pesi: prefs ~15%, logo asset ~35%, l10n ~20%,
 /// warm-up + buffer ~30%). Terminati tutti i task reali — e rispettata la
-/// durata minima di visibilità — la navigazione verso la home parte
-/// AUTOMATICAMENTE (una sola volta, guard anti doppio nav). Un timeout di
-/// sicurezza (5s) porta comunque a home se qualcosa si blocca.
+/// durata minima di visibilità — la barra completa visivamente il 100% e la
+/// navigazione verso la home parte AUTOMATICAMENTE (una sola volta, guard
+/// anti doppio nav). Un timeout di sicurezza (5s) porta comunque a home se
+/// qualcosa si blocca.
 class SplashController extends GetxController {
   /// Durata minima di visibilità della splash (brand visibility), combinata
   /// col tempo reale dei task: se i task finiscono prima, il residuo è solo
@@ -26,6 +27,25 @@ class SplashController extends GetxController {
 
   /// Timeout di sicurezza complessivo: dopo 5s si va comunque a home.
   static const Duration _safetyTimeout = Duration(seconds: 5);
+
+  /// Timeout difensivo per il precache del logo: se lo stream dell'immagine
+  /// non emette, il task di warm-up non deve bloccare lo splash.
+  static const Duration _precacheTimeout = Duration(seconds: 2);
+
+  /// Timeout difensivo per il task di decodifica del logo: se il codec resta
+  /// appeso (asset anomalo), il task viene saltato e si prosegue comunque.
+  static const Duration _decodeLogoTimeout = Duration(seconds: 3);
+
+  /// Timeout difensivo per l'attesa del frame nella verifica l10n: con l'app
+  /// in background i frame sono sospesi e senza timeout il task resterebbe
+  /// appeso. In caso di timeout la verifica viene saltata in silenzio.
+  static const Duration _endOfFrameTimeout = Duration(seconds: 2);
+
+  /// Pausa dopo il raggiungimento del 100%: dà al TweenAnimationBuilder
+  /// della pagina (700ms) il tempo di completare visivamente la barra prima
+  /// della navigazione, altrimenti l'utente non vede mai il 100%.
+  static const Duration _completedDisplayDuration =
+      Duration(milliseconds: 750);
 
   /// Percentuale mostrata al completamento di ciascun task:
   /// prefs 15% → logo 50% → l10n 70% → warm-up/buffer 100%.
@@ -95,7 +115,7 @@ class SplashController extends GetxController {
 
     // Task 2 (~35%): decodifica asset grafici principali.
     try {
-      await _decodeLogoAsset();
+      await _decodeLogoAsset().timeout(_decodeLogoTimeout);
     } catch (e, s) {
       _logStepFailure('decodifica logo', e, s);
     }
@@ -121,6 +141,11 @@ class SplashController extends GetxController {
       _logStepFailure('warm-up risorse home', e, s);
     }
     percent.value = _stepPercents[3];
+
+    // Pausa di completamento visivo: senza questa attesa la navigazione
+    // parte nello stesso frame del 100% e la barra non mostra mai l'arrivo
+    // a 100 (resta visivamente ferma all'ultimo step, il 70%).
+    await Future<void>.delayed(_completedDisplayDuration);
 
     // Caricamento reale COMPLETATO: auto-navigazione verso la home, una
     // sola volta (goHome contiene il guard anti doppio nav).
@@ -165,7 +190,14 @@ class SplashController extends GetxController {
   /// Verifica a runtime che AppLocalizations risolva una chiave usata dalla
   /// splash, usando il context allegato dalla pagina.
   Future<void> _verifyLocalizedResources(BuildContext context) async {
-    await WidgetsBinding.instance.endOfFrame;
+    // Timeout difensivo: con l'app in background i frame sono sospesi e
+    // senza timeout l'attesa resterebbe appesa. Si prosegue comunque.
+    try {
+      await WidgetsBinding.instance.endOfFrame.timeout(_endOfFrameTimeout);
+    } on TimeoutException {
+      debugPrint('Splash: endOfFrame in timeout, verifica l10n saltata.');
+      return;
+    }
     if (!context.mounted) {
       debugPrint('Splash: context non montato, verifica l10n saltata.');
       return;
@@ -191,7 +223,7 @@ class SplashController extends GetxController {
       await precacheImage(
         const AssetImage('assets/images/logo.jpg'),
         context,
-      );
+      ).timeout(_precacheTimeout);
     }
     final remaining = _minSplashDuration - DateTime.now().difference(_startedAt);
     if (remaining > Duration.zero) {
@@ -217,6 +249,10 @@ class SplashController extends GetxController {
       return;
     }
     _navigated = true;
+    // Garanzia di completamento: qualunque percorso porti alla home
+    // (sequenza normale oppure timer di sicurezza), la barra termina
+    // sempre visivamente al 100%.
+    percent.value = _stepPercents[3];
     Get.find<GoRouter>().go(AppRoute.home.path);
   }
 }
