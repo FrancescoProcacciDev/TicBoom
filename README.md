@@ -1,7 +1,7 @@
 # TicBoom
 
 > Documento di onboarding del progetto. Ogni informazione qui presente è stata verificata sul codice sorgente (working tree, branch `dev`).
-> Ultima revisione: **30 novembre 2026**.
+> Ultima revisione: **15 dicembre 2026**.
 
 TicBoom è un **gioco party per smartphone** in cui i giocatori devono rispondere a domande a scelta multipla prima che la "bomba" esploda. Il dispositivo passa di mano in mano: chi lo tiene in mano quando la bomba esplode perde. La durata della bomba è **segreta** e casuale, quindi ogni manche crea tensione.
 
@@ -15,7 +15,8 @@ L'app è **100% offline**: nessun backend, nessun account, nessuna telemetria. L
 | --- | --- |
 | Fase | **In evoluzione attiva** — feature core funzionanti, numerose aree in costruzione |
 | Piattaforme | Android e iOS |
-| Versione dichiarata | `1.0.0+1` (`pubspec.yaml:19`) |
+| Versione dichiarata | `1.0.0+3` (`pubspec.yaml:19`) |
+| Ultima modifica | 15/12/2026 — splash: la barra di caricamento completa visivamente al 100% prima della navigazione |
 | Test automatici | **Assenti** (nessuna directory `test/`) |
 | CI/CD | **Assente** |
 | Licenza | **Assente** (nessun file `LICENSE`) |
@@ -446,7 +447,7 @@ Per riattivare la feature: rimuovere la scrittura in `app.dart:22-27` e verifica
 
 ### 13.8 Timer di test
 
-`lib/core/game/timer_range.dart` contiene un timer di test a 3 secondi (`TimerRange(3, 3)`), **commentato** nella versione committata. **Attenzione**: nel working tree corrente la riga è stata **riattivata al range classico (45–120 s)** ma la modifica **non è ancora committata**. La riga di test, se riattivata accidentalmente, rende ogni manche durata 3 secondi.
+`lib/core/game/timer_range.dart` contiene un timer di test a 3 secondi (`TimerRange(3, 3)`), **commentato** nella versione committata. **Attenzione**: dal 15/12/2026 il working tree è pulito e la riga attiva è il range classico (45–120 s), committato. La riga di test, se riattivata accidentalmente, rende ogni manche durata 3 secondi.
 
 ### 13.9 Altro
 
@@ -509,7 +510,7 @@ Linee guida per chi (o per un agente AI) modifica il codice.
 4. **La persistenza passa da `AppKeyStore`** (`lib/core/utils/app_key_store.dart`): le chiavi non si scrivono a mano.
 5. **Le stringhe utente vanno in `lib/l10n/app_it.arb`** (template) e poi in `app_en.arb`. L'onboarding è l'unica eccezione attuale (stringhe hardcoded, vedi §13.1).
 6. **Le domande si aggiungono agli asset JSON**, mantenendo le chiavi di categoria identiche tra `questions_it.json` e `questions_en.json`.
-7. **Prima di toccare `timer_range.dart`**, controllare la modifica non committata (§13.8).
+7. **Prima di toccare `timer_range.dart`**, verificare che il range classico sia attivo (§13.8).
 8. **Prima di pubblicare**, sostituire la chiave di firma debug nella configurazione release Android (§3).
 9. **Lint**: `always_declare_return_types: true` è attivo in `analysis_options.yaml`; `avoid_print` e `prefer_single_quotes` sono **disattivati** (quindi `print` e le stringhe con doppie virgolette sono ammessi).
 
@@ -570,4 +571,4 @@ Linee guida per chi (o per un agente AI) modifica il codice.
 
 ---
 
-*Documento generato dall'analisi del codice sorgente del repository (branch `dev`, working tree al 30/11/2026). Se il codice cambia in modo sostanziale, il README va aggiornato di conseguenza.*
+*Documento generato dall'analisi del codice sorgente del repository (branch `dev`, working tree al 15/12/2026). Se il codice cambia in modo sostanziale, il README va aggiornato di conseguenza.*
