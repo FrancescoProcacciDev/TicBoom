@@ -101,6 +101,7 @@
   "abbandonoTesto": "If you leave, the timer stops and the session ends.",
   "abbandonoConferma": "Leave",
   "abbandonoAnnulla": "Keep playing",
+  "abbandonoAzione": "LEAVE MATCH",
   "detonazioneConfermata": "DETONATION CONFIRMED",
   "bombaEsplosaMessaggio": "The bomb exploded in your hands!",
   "sconfittaDelRound": "Defeat",

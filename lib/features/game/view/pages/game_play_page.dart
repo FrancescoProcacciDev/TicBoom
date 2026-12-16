@@ -81,7 +81,7 @@ class _GamePlayPageState extends State<GamePlayPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(onBack: () => _confirmAbandon(context, controller)),
+              const _Header(),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -189,6 +189,12 @@ class _GamePlayPageState extends State<GamePlayPage> {
                   ),
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                child: _AbandonButton(
+                  onPressed: () => _confirmAbandon(context, controller),
+                ),
+              ),
             ],
           ),
         ),
@@ -264,28 +270,19 @@ class _GamePlayPageState extends State<GamePlayPage> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Header con freccia back (passa dal dialog di abbandono)
+// Header del titolo (l'abbandono è gestito dal pulsante a fondo pagina)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack});
-
-  final VoidCallback onBack;
+  const _Header();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 24, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back),
-            color: AppColors.onSurfaceVariant,
-            tooltip: l10n.abbandonoTitolo,
-          ),
-          const SizedBox(width: 4),
           Expanded(
             child: Text(
               l10n.partitaInCorsoTitle,
@@ -294,6 +291,42 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pulsante di abbandono: apre il dialog di conferma (stesso flusso del back)
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _AbandonButton extends StatelessWidget {
+  const _AbandonButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        side: const BorderSide(color: AppColors.outlineVariant),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            l10n.abbandonoAzione,
+            style: AppTextStyles.buttonSecondary.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(width: 10),
+          const Icon(Icons.logout),
         ],
       ),
     );

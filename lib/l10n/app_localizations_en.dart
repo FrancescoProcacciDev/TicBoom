@@ -297,6 +297,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get abbandonoAnnulla => 'Keep playing';
 
   @override
+  String get abbandonoAzione => 'LEAVE MATCH';
+
+  @override
   String get detonazioneConfermata => 'DETONATION CONFIRMED';
 
   @override

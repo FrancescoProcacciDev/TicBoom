@@ -101,6 +101,7 @@
   "abbandonoTesto": "Se esci, il timer si interrompe e la sessione termina.",
   "abbandonoConferma": "Abbandona",
   "abbandonoAnnulla": "Continua a giocare",
+  "abbandonoAzione": "ABBANDONA PARTITA",
   "detonazioneConfermata": "DETONAZIONE CONFERMATA",
   "bombaEsplosaMessaggio": "La bomba è esplosa tra le tue mani!",
   "sconfittaDelRound": "Sconfitta",

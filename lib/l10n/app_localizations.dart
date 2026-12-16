@@ -644,6 +644,12 @@ abstract class AppLocalizations {
   /// **'Continua a giocare'**
   String get abbandonoAnnulla;
 
+  /// No description provided for @abbandonoAzione.
+  ///
+  /// In it, this message translates to:
+  /// **'ABBANDONA PARTITA'**
+  String get abbandonoAzione;
+
   /// No description provided for @detonazioneConfermata.
   ///
   /// In it, this message translates to:
