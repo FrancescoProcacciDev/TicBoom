@@ -1,3 +1,5 @@
+import 'package:ticboom/core/questions/domain/models/question.dart';
+
 /// Contratto di accesso alle categorie di gioco:
 /// - built-in: caricate dall'asset `assets/data/questions.json`;
 /// - personalizzate: create dall'utente e salvate in locale.
@@ -8,6 +10,11 @@ abstract interface class QuestionsRepository {
 
   /// Domande di una categoria (lista immutabile, vuota se inesistente).
   List<String> questionsFor(String category);
+
+  /// Domande con le risposte di esempio di una categoria (lista
+  /// immutabile, vuota se inesistente; le categorie personalizzate non
+  /// hanno risposte).
+  List<Question> questionsWithAnswersFor(String category);
 
   /// Numero di domande disponibili per una categoria.
   int questionCount(String category);

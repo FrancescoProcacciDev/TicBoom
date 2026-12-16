@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:get/get.dart';
 import 'package:ticboom/core/game/game_session.dart';
 import 'package:ticboom/core/game/timer_range.dart';
+import 'package:ticboom/core/questions/domain/models/question.dart';
 import 'package:ticboom/core/questions/domain/repositories/questions_repository.dart';
 
 /// Servizio trasversale che detiene la sessione di gioco corrente:
@@ -18,7 +19,7 @@ class GameService extends GetxService {
   /// alla volta. Vive solo in memoria del servizio (registrato all'avvio
   /// dell'app): ad ogni avvio dell'app il mazzo si ricrea pieno, quindi
   /// chiudendo e riaprendo l'app si può ripescare tutta la categoria.
-  final Map<String, List<String>> _decks = {};
+  final Map<String, List<Question>> _decks = {};
 
   GameSession? _session;
 
@@ -35,7 +36,7 @@ class GameService extends GetxService {
     required TimerRange range,
   }) {
     final categoria = _pickCategoria(categorieSelezionate);
-    final domanda = _drawQuestion(categoria);
+    final estratta = _drawQuestion(categoria);
 
     final inizio = DateTime.now();
     // Durata casuale nel range scelto, estremi inclusi: min + nextInt(n)
@@ -47,7 +48,8 @@ class GameService extends GetxService {
     );
     _session = GameSession(
       categoria: categoria,
-      domanda: domanda,
+      domanda: estratta.domanda,
+      risposteSuggerite: List.unmodifiable(estratta.risposte),
       numeroGiocatori: giocatori,
       inizio: inizio,
       scadenza: inizio.add(durata),
@@ -72,10 +74,10 @@ class GameService extends GetxService {
   /// mescolando tutte le domande della categoria e si consuma una domanda
   /// alla volta; esaurito, si ricrea mescolando di nuovo. Così una domanda
   /// non si ripete finché il mazzo non si esaurisce.
-  String _drawQuestion(String categoria) {
+  Question _drawQuestion(String categoria) {
     var mazzo = _decks[categoria];
     if (mazzo == null || mazzo.isEmpty) {
-      mazzo = List.of(_questionsRepository.questionsFor(categoria))
+      mazzo = List.of(_questionsRepository.questionsWithAnswersFor(categoria))
         ..shuffle(_random);
       _decks[categoria] = mazzo;
     }

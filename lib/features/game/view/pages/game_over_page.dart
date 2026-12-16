@@ -67,7 +67,7 @@ class _GameOverPageState extends State<GameOverPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(),
+              const _Header(),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -90,6 +90,11 @@ class _GameOverPageState extends State<GameOverPage> {
                         l10n: l10n,
                         seconds: controller.elapsedSeconds,
                       ),
+                      const SizedBox(height: 12),
+                      _QuestionSummaryCard(
+                        domanda: controller.domanda,
+                        risposte: controller.risposteSuggerite,
+                      ),
                       const SizedBox(height: 24),
                     ],
                   ),
@@ -108,7 +113,7 @@ class _GameOverPageState extends State<GameOverPage> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Header con freccia back (porta alla home con sessione ripulita)
+// Header del titolo (l'uscita passa dal back di sistema o da "BACK TO HOME")
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _Header extends StatelessWidget {
@@ -116,17 +121,10 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<GameOverController>();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 24, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       child: Row(
         children: [
-          IconButton(
-            onPressed: controller.goHome,
-            icon: const Icon(Icons.arrow_back),
-            color: AppColors.onSurfaceVariant,
-          ),
-          const SizedBox(width: 4),
           Expanded(
             child: Text(
               AppLocalizations.of(context).detonazioneConfermata,
@@ -560,6 +558,150 @@ class _GameOverActions extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Riepilogo della manche: domanda estratta e possibili risposte
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _QuestionSummaryCard extends StatefulWidget {
+  const _QuestionSummaryCard({required this.domanda, required this.risposte});
+
+  final String domanda;
+  final List<String> risposte;
+
+  @override
+  State<_QuestionSummaryCard> createState() => _QuestionSummaryCardState();
+}
+
+class _QuestionSummaryCardState extends State<_QuestionSummaryCard> {
+  // Risposte mostrate prima dell'espansione: oltre questa soglia la lista si
+  // riduce con un pill "+X altre" tappabile.
+  static const _maxVisible = 5;
+
+  bool _expanded = false;
+
+  // In forma ridotta mostra solo le prime risposte; espansa mostra tutto.
+  List<String> get _risposteVisibili => _expanded
+      ? widget.risposte
+      : widget.risposte.take(_maxVisible).toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.riepilogoDomandaTitolo,
+            style: AppTextStyles.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            widget.domanda,
+            style: AppTextStyles.titleCard.copyWith(
+              color: AppColors.onSurface,
+            ),
+          ),
+          // Le categorie personalizzate non hanno risposte: la sezione
+          // "possibili risposte" appare solo se ci sono.
+          if (widget.risposte.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              l10n.riepilogoRisposteTitolo,
+              style: AppTextStyles.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final risposta in _risposteVisibili)
+                  _AnswerPill(label: risposta),
+                if (!_expanded)
+                  _MoreAnswersPill(
+                    label: l10n.riepilogoAltreRisposte(
+                      widget.risposte.length - _maxVisible,
+                    ),
+                    onTap: () => setState(() => _expanded = true),
+                  )
+                else
+                  _MoreAnswersPill(
+                    label: l10n.riepilogoMostraMeno,
+                    onTap: () => setState(() => _expanded = false),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AnswerPill extends StatelessWidget {
+  const _AnswerPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.labelMono.copyWith(
+          color: AppColors.primaryContainer,
+        ),
+      ),
+    );
+  }
+}
+
+/// Pill tappabile per espandere/ridurre la lista delle risposte: stile
+/// attenuato rispetto a [_AnswerPill] per distinguerla dalle risposte vere.
+class _MoreAnswersPill extends StatelessWidget {
+  const _MoreAnswersPill({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.outlineVariant),
+        ),
+        child: Text(
+          label,
+          style: AppTextStyles.labelMono.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ),
     );
   }
 }

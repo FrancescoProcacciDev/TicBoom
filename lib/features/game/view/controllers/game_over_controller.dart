@@ -12,6 +12,10 @@ import 'package:ticboom/features/setup/view/controllers/setup_controller.dart';
 class GameOverController extends GetxController {
   int elapsedSeconds = 0;
 
+  /// Domanda e risposte di esempio della manche (riepilogo a fine partita).
+  String domanda = '';
+  List<String> risposteSuggerite = const [];
+
   @override
   void onInit() {
     super.onInit();
@@ -26,6 +30,8 @@ class GameOverController extends GetxController {
       return;
     }
     elapsedSeconds = session.secondiTrascorsi;
+    domanda = session.domanda;
+    risposteSuggerite = session.risposteSuggerite;
   }
 
   /// Uscita dalla fine partita (home o nuova configurazione): il controller

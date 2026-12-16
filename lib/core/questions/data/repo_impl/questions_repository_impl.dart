@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:ticboom/core/questions/domain/models/question.dart';
 import 'package:ticboom/core/questions/domain/repositories/questions_repository.dart';
 import 'package:ticboom/core/utils/app_key_store.dart';
 
@@ -9,16 +10,17 @@ import 'package:ticboom/core/utils/app_key_store.dart';
 /// - le categorie built-in arrivano dall'asset JSON, caricate all'avvio
 ///   dell'app e tenute in memoria;
 /// - le categorie personalizzate sono persistite in SharedPreferences
-///   come mappa JSON `nome -> lista di domande`.
+///   come mappa JSON `nome -> lista di domande` (solo testo: senza
+///   risposte di esempio).
 class QuestionsRepositoryImpl implements QuestionsRepository {
   QuestionsRepositoryImpl({
-    required Map<String, List<String>> builtInQuestions,
+    required Map<String, List<Question>> builtInQuestions,
     required this._preferences,
   }) : _builtIn = Map.of(builtInQuestions) {
     _custom.addAll(_readCustom());
   }
 
-  final Map<String, List<String>> _builtIn;
+  final Map<String, List<Question>> _builtIn;
   final Map<String, List<String>> _custom = {};
   final SharedPreferences _preferences;
 
@@ -26,9 +28,23 @@ class QuestionsRepositoryImpl implements QuestionsRepository {
   List<String> get categories => [..._builtIn.keys, ..._custom.keys];
 
   @override
-  List<String> questionsFor(String category) {
-    final domande = _builtIn[category] ?? _custom[category];
-    return domande == null ? const [] : List.unmodifiable(domande);
+  List<String> questionsFor(String category) => questionsWithAnswersFor(
+    category,
+  ).map((domanda) => domanda.domanda).toList(growable: false);
+
+  @override
+  List<Question> questionsWithAnswersFor(String category) {
+    final domande = _builtIn[category];
+    if (domande != null) {
+      return List.unmodifiable(domande);
+    }
+    final personalizzate = _custom[category];
+    if (personalizzate == null) {
+      return const [];
+    }
+    return List.unmodifiable([
+      for (final domanda in personalizzate) Question(domanda: domanda),
+    ]);
   }
 
   @override

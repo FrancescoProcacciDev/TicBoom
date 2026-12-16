@@ -674,6 +674,30 @@ abstract class AppLocalizations {
   /// **'Hai il telefono in mano!'**
   String get haiIlTelefonoInMano;
 
+  /// No description provided for @riepilogoDomandaTitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'La domanda era'**
+  String get riepilogoDomandaTitolo;
+
+  /// No description provided for @riepilogoRisposteTitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Possibili risposte'**
+  String get riepilogoRisposteTitolo;
+
+  /// No description provided for @riepilogoAltreRisposte.
+  ///
+  /// In it, this message translates to:
+  /// **'+{count} altre'**
+  String riepilogoAltreRisposte(int count);
+
+  /// No description provided for @riepilogoMostraMeno.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra meno'**
+  String get riepilogoMostraMeno;
+
   /// No description provided for @tempoLabel.
   ///
   /// In it, this message translates to:

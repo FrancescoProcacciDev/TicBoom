@@ -8,6 +8,7 @@ class GameSession {
   const GameSession({
     required this.categoria,
     required this.domanda,
+    this.risposteSuggerite = const [],
     required this.numeroGiocatori,
     required this.inizio,
     required this.scadenza,
@@ -18,6 +19,10 @@ class GameSession {
 
   /// Domanda estratta: fissa per tutta la durata della manche.
   final String domanda;
+
+  /// Risposte di esempio della domanda (vuote per le categorie
+  /// personalizzate): mostrate solo nel riepilogo a fine partita.
+  final List<String> risposteSuggerite;
 
   /// Numero di giocatori scelto nella configurazione.
   final int numeroGiocatori;

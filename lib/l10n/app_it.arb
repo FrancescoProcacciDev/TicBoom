@@ -106,6 +106,15 @@
   "bombaEsplosaMessaggio": "La bomba è esplosa tra le tue mani!",
   "sconfittaDelRound": "Sconfitta",
   "haiIlTelefonoInMano": "Hai il telefono in mano!",
+  "riepilogoDomandaTitolo": "La domanda era",
+  "riepilogoRisposteTitolo": "Possibili risposte",
+  "riepilogoAltreRisposte": "+{count} altre",
+  "@riepilogoAltreRisposte": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "riepilogoMostraMeno": "Mostra meno",
   "tempoLabel": "Tempo",
   "secondiResistiti": "{count}s resistiti",
   "@secondiResistiti": {

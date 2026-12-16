@@ -312,6 +312,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haiIlTelefonoInMano => 'You were holding the phone!';
 
   @override
+  String get riepilogoDomandaTitolo => 'The question was';
+
+  @override
+  String get riepilogoRisposteTitolo => 'Possible answers';
+
+  @override
+  String riepilogoAltreRisposte(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get riepilogoMostraMeno => 'Show less';
+
+  @override
   String get tempoLabel => 'Time';
 
   @override

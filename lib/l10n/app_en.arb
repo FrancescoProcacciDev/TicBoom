@@ -106,6 +106,15 @@
   "bombaEsplosaMessaggio": "The bomb exploded in your hands!",
   "sconfittaDelRound": "Defeat",
   "haiIlTelefonoInMano": "You were holding the phone!",
+  "riepilogoDomandaTitolo": "The question was",
+  "riepilogoRisposteTitolo": "Possible answers",
+  "riepilogoAltreRisposte": "+{count} more",
+  "@riepilogoAltreRisposte": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "riepilogoMostraMeno": "Show less",
   "tempoLabel": "Time",
   "secondiResistiti": "{count}s survived",
   "@secondiResistiti": {

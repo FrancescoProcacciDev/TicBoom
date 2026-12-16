@@ -7,6 +7,7 @@ import 'package:ticboom/core/config/app_config.dart';
 import 'package:ticboom/core/game/bgm_service.dart';
 import 'package:ticboom/core/game/game_service.dart';
 import 'package:ticboom/core/game/sound_fx_service.dart';
+import 'package:ticboom/core/questions/domain/models/question.dart';
 import 'package:ticboom/core/questions/data/repo_impl/questions_repository_impl.dart';
 import 'package:ticboom/core/questions/domain/repositories/questions_repository.dart';
 import 'package:ticboom/core/routing/routes.dart' as root_routes;
@@ -31,7 +32,7 @@ class CoreBindings implements Bindings {
 
   final AppConfig config;
   final SharedPreferences preferences;
-  final Map<String, List<String>> builtInQuestions;
+  final Map<String, List<Question>> builtInQuestions;
 
   @override
   void dependencies() {
