@@ -46,15 +46,15 @@
       ]
     },
     {
-      "domanda": "Personaggi di Pokémon",
+      "domanda": "Nomina un Pokémon",
       "risposte": [
         "Pikachu",
-        "Ash",
+        "Snorlax",
         "Charizard",
         "Bulbasaur",
         "Squirtle",
-        "Misty",
-        "Brock",
+        "Gengar",
+        "Dragonite",
         "Eevee",
         "Mewtwo",
         "Lucario"
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "domanda": "Anime in cui compare almeno un animale parlante",
+      "domanda": "Nomina un animale parlante che compare in un anime",
       "risposte": [
         "Meowth",
         "Happy",
@@ -627,7 +627,7 @@
         "Lucy",
         "Temari",
         "Pain",
-        "Sasori"
+        "Orochimaru"
       ]
     },
     {
@@ -942,7 +942,7 @@
         "Volpe artica",
         "Narvalo",
         "Beluga",
-        "Alce",
+        "Renna",
         "Gabbiano",
         "Lupo artico"
       ]
@@ -1049,7 +1049,7 @@
         "Coccodrillo",
         "Squalo",
         "Sardina",
-        "Python"
+        "Pitone"
       ]
     },
     {
@@ -1244,7 +1244,7 @@
         "Capra",
         "Gazzella",
         "Locusta",
-        "Delfino"
+        "Quokka"
       ]
     },
     {
@@ -1555,11 +1555,11 @@
         "Fragole",
         "Ciliegie",
         "Lamponi",
-        "Mirtilli",
+        "Mirtilli rossi",
         "Ribes",
         "Melograno",
         "Anguria",
-        "More",
+        "Pompelmo rosa",
         "Mela rossa",
         "Uva rossa"
       ]
@@ -1721,11 +1721,11 @@
         "Brownie",
         "Sacher",
         "Mousse al cioccolato",
-        "Torta",
-        "Gelato",
+        "Torta al cioccolato",
+        "Budino al cioccolato",
         "Profiteroles",
         "Cioccolatini",
-        "Biscotti",
+        "Biscotti al cioccolato",
         "Cannoli"
       ]
     },
@@ -2036,7 +2036,7 @@
         "Paella",
         "Sushi",
         "Riso bianco",
-        "Risotto ai funghi",
+        "Riso fritto",
         "Arancini",
         "Onigiri",
         "Pilaf",
@@ -2047,13 +2047,13 @@
     {
       "domanda": "Piatti a base di patate",
       "risposte": [
-        "Pure",
+        "Purè",
         "Patate al forno",
         "Rösti",
         "Gnocchi",
         "Patate fritte",
         "Patate lesse",
-        "Purè di patate",
+        "Insalata di patate",
         "Tortilla",
         "Crocchette",
         "Patate dolci"
@@ -2077,14 +2077,14 @@
     {
       "domanda": "Piatti a base di pesce",
       "risposte": [
-        "Salmone",
+        "Pesce e patate",
         "Baccalà",
         "Orata",
-        "Tonno",
+        "Bistecca di tonno",
         "Branzino",
-        "Merluzzo",
-        "Gamberi",
-        "Calamari",
+        "Merluzzo al forno",
+        "Zuppa di pesce",
+        "Calamari fritti",
         "Sardine",
         "Pesce spada"
       ]
@@ -2095,13 +2095,13 @@
         "Bistecca",
         "Arrosto",
         "Pollo",
-        "Maiale",
-        "Vitello",
+        "Polpette",
+        "Spezzatino di manzo",
         "Agnello",
         "Salsiccia",
         "Tacchino",
         "Cotoletta",
-        "Manzo"
+        "Hamburger"
       ]
     },
     {
@@ -2327,7 +2327,7 @@
         "Torres",
         "Busquets",
         "Villa",
-        "Fabregas",
+        "Fàbregas",
         "Rodri"
       ]
     },
@@ -2802,7 +2802,7 @@
         "Cristiano Ronaldo",
         "Zidane",
         "Raúl",
-        "Di Stefano",
+        "Di Stéfano",
         "Puskás",
         "Figo",
         "Roberto Carlos",
@@ -2943,7 +2943,7 @@
         "Robben",
         "Haaland",
         "Rivaldo",
-        "Cazorla"
+        "Di María"
       ]
     },
     {
@@ -3271,18 +3271,18 @@
         "Siviglia",
         "Valencia",
         "Bilbao",
-        "Malaga",
+        "Málaga",
         "Granada",
         "Zaragoza",
         "Palma",
-        "San Sebastiano"
+        "San Sebastián"
       ]
     },
     {
       "domanda": "Città che si trovano in Germania",
       "risposte": [
         "Berlino",
-        "Monaco",
+        "Monaco di Baviera",
         "Amburgo",
         "Francoforte",
         "Colonia",
@@ -3354,7 +3354,7 @@
       ]
     },
     {
-      "domanda": "Province o città capoluogo di provincia italiane",
+      "domanda": "Capoluoghi di provincia italiani",
       "risposte": [
         "Firenze",
         "Bologna",
@@ -3447,7 +3447,7 @@
       "domanda": "Fiumi del mondo",
       "risposte": [
         "Nilo",
-        "Amazzonia",
+        "Rio delle Amazzoni",
         "Mississippi",
         "Yangtze",
         "Congo",
@@ -3706,7 +3706,7 @@
         "Nigeria",
         "Portogallo",
         "Messico",
-        "Svezia",
+        "Giamaica",
         "Irlanda",
         "Arabia Saudita",
         "India",
@@ -3816,7 +3816,7 @@
         "Obi-Wan Kenobi",
         "Chewbacca",
         "R2-D2",
-        "Mandalorian",
+        "Il Mandaloriano",
         "Grogu"
       ]
     },
@@ -3832,7 +3832,7 @@
         "Bane",
         "Cappuccio Rosso",
         "Due Facce",
-        "Enigma"
+        "Enigmista"
       ]
     },
     {
@@ -3935,7 +3935,7 @@
         "Edith",
         "Agnes",
         "Vettore",
-        "Doppia-Doppia",
+        "Bob",
         "El Macho",
         "Stuart"
       ]
@@ -4191,7 +4191,7 @@
         "Chocolat",
         "Donnie Brasco",
         "Charlie e la fabbrica di cioccolato",
-        "Il fantastico mondo di Oz",
+        "Il grande e potente Oz",
         "Fear and Loathing in Las Vegas"
       ]
     },
@@ -4567,7 +4567,7 @@
         "J Balvin",
         "Rosalía",
         "Maluma",
-        "Jennifer Lopez",
+        "Daddy Yankee",
         "Karol G",
         "Luis Fonsi"
       ]
@@ -4620,7 +4620,7 @@
     {
       "domanda": "Rapper statunitensi",
       "risposte": [
-        "Drake",
+        "50 Cent",
         "Kendrick Lamar",
         "Eminem",
         "Kanye West",
@@ -4713,7 +4713,7 @@
         "Måneskin",
         "Mahmood",
         "Il Volo",
-        "Diodato",
+        "Toto Cutugno",
         "Emma",
         "Marco Mengoni",
         "Francesco Gabbani",
@@ -4965,16 +4965,16 @@
     {
       "domanda": "Sigle di anime",
       "risposte": [
-        "L'Attacco dei Giganti",
-        "Naruto",
-        "Sailor Moon",
-        "Demon Slayer",
-        "One Piece",
-        "Death Note",
-        "Tokyo Ghoul",
-        "My Hero Academia",
-        "Fullmetal Alchemist",
-        "Jujutsu Kaisen"
+        "Gurenge",
+        "Unravel",
+        "A Cruel Angel's Thesis",
+        "Cha-La Head-Cha-La",
+        "Blue Bird",
+        "Silhouette",
+        "Crossing Field",
+        "Again",
+        "Guren no Yumiya",
+        "Kaikai Kitan"
       ]
     },
     {
@@ -4987,7 +4987,7 @@
         "Arpa",
         "Mandolino",
         "Banjo",
-        "Ukelele",
+        "Ukulele",
         "Viola",
         "Basso elettrico"
       ]
@@ -5019,20 +5019,20 @@
         "Conga",
         "Bongo",
         "Timpani",
-        "Tamburello"
+        "Nacchere"
       ]
     },
     {
       "domanda": "Strumenti musicali elettronici",
       "risposte": [
         "Sintetizzatore",
-        "Tastiera elettronica",
+        "Talk box",
         "Theremin",
         "Drum machine",
         "Campionatore",
         "Chitarra elettrica",
         "Vocoder",
-        "Controller MIDI",
+        "Batteria elettronica",
         "Tastiera MIDI",
         "Basso elettrico"
       ]
@@ -5103,12 +5103,12 @@
         "Lady Gaga",
         "Eminem",
         "Sting",
-        "Madonna",
+        "Sia",
         "Elton John",
         "David Bowie",
         "Bob Dylan",
         "Freddie Mercury",
-        "Prince",
+        "The Weeknd",
         "Snoop Dogg"
       ]
     },
@@ -5227,7 +5227,7 @@
         "Whitney Houston",
         "Bruce Springsteen",
         "Tina Turner",
-        "Bon Jovi",
+        "Phil Collins",
         "Cyndi Lauper",
         "David Bowie"
       ]
@@ -5475,7 +5475,7 @@
       ]
     },
     {
-      "domanda": "Personaggi della serie Super Smash Bros.",
+      "domanda": "Personaggi che compaiono in Super Smash Bros.",
       "risposte": [
         "Kirby",
         "Fox",
@@ -5591,7 +5591,7 @@
         "Halo",
         "Diablo",
         "Moving Out",
-        "Unravel"
+        "Unravel Two"
       ]
     },
     {
@@ -5927,16 +5927,16 @@
     {
       "domanda": "Videogiochi tratti da film o serie TV",
       "risposte": [
-        "The Witcher",
+        "GoldenEye 007",
         "Harry Potter",
-        "Sonic",
-        "The Last of Us",
-        "Tomb Raider",
-        "Spider-Man",
-        "Batman",
-        "The Walking Dead",
+        "Alien: Isolation",
+        "The Simpsons: Hit & Run",
+        "South Park: The Stick of Truth",
+        "Dragon Ball Z: Budokai",
+        "Aladdin",
+        "Naruto: Ultimate Ninja Storm",
         "Game of Thrones",
-        "Lord of the Rings"
+        "TMNT: Shredder's Revenge"
       ]
     },
     {
@@ -6040,7 +6040,7 @@
         "Doccia",
         "Lavandino",
         "Specchio",
-        "Wc",
+        "WC",
         "Spugna",
         "Phon",
         "Dentifricio"
@@ -6242,7 +6242,7 @@
       ]
     },
     {
-      "domanda": "Cose che usi quando piove",
+      "domanda": "Cose che usi o vedi quando piove",
       "risposte": [
         "Ombrello",
         "Impermeabile",
@@ -6881,7 +6881,7 @@
         "Frida Kahlo",
         "Leonardo",
         "Raffaello",
-        "Dalì",
+        "Dalí",
         "Van Gogh",
         "Monet",
         "Picasso",
@@ -6894,7 +6894,7 @@
         "Van Gogh",
         "Monet",
         "Picasso",
-        "Dalì",
+        "Dalí",
         "Raffaello",
         "Gauguin",
         "Cézanne",
@@ -7347,10 +7347,10 @@
         "Idroelettrico",
         "Biomassa",
         "Mareomotrice",
-        "Fotovoltaico",
+        "Acqua",
         "Biogas",
         "Onde",
-        "Solare termico"
+        "Biocarburante"
       ]
     },
     {
@@ -7706,7 +7706,7 @@
         "Pepper Potts",
         "War Machine",
         "Obadiah Stane",
-        "Iron Monger",
+        "Happy Hogan",
         "Justin Hammer",
         "Crimson Dynamo",
         "Mandarin",
@@ -7733,7 +7733,7 @@
     {
       "domanda": "Personaggi che compaiono nei fumetti di Captain America",
       "risposte": [
-        "Bucky",
+        "U.S. Agent",
         "Falcon",
         "Soldato d'Inverno",
         "Sharon Carter",
@@ -7756,7 +7756,7 @@
         "Jay Garrick",
         "Capitan Cold",
         "Gorilla Grodd",
-        "Professor Zoom",
+        "Zoom",
         "Patty Spivot"
       ]
     },
@@ -7876,7 +7876,7 @@
         "Flash",
         "Freccia Verde",
         "Iron Man",
-        "Nightcrawler",
+        "Daredevil",
         "Pantera Nera"
       ]
     },
@@ -7990,7 +7990,7 @@
       "risposte": [
         "Thor",
         "Electro",
-        "Fulmine",
+        "Fulmine Nero",
         "Storm",
         "Livewire",
         "Static",
@@ -8506,7 +8506,7 @@
         "Lezione",
         "Attenzione",
         "Costruzione",
-        "Decisione",
+        "Traduzione",
         "Situazione",
         "Televisione",
         "Educazione"
@@ -8669,7 +8669,7 @@
         "Pane",
         "Luna",
         "Sole",
-        "Gatto",
+        "Gelo",
         "Vino",
         "Naso",
         "Mano",
@@ -8681,7 +8681,7 @@
       "domanda": "Parole italiane di cinque lettere",
       "risposte": [
         "Treno",
-        "Piazza",
+        "Pista",
         "Libro",
         "Cuore",
         "Amico",
@@ -8711,7 +8711,7 @@
       "domanda": "Parole italiane di sette lettere",
       "risposte": [
         "Bambino",
-        "Giardino",
+        "Gigante",
         "Cavallo",
         "Bottone",
         "Cestino",
@@ -8899,7 +8899,7 @@
         "Favole",
         "Bambole",
         "Dole",
-        "Vole"
+        "Viole"
       ]
     },
     {
@@ -8908,11 +8908,11 @@
         "Cuore",
         "Dolore",
         "Colore",
-        "Calore",
-        "Valore",
+        "Fervore",
+        "Timore",
         "Sapore",
         "Odore",
-        "Rumore",
+        "Vapore",
         "Signore",
         "Dottore"
       ]

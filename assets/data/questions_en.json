@@ -46,15 +46,15 @@
       ]
     },
     {
-      "domanda": "Characters from Pokémon",
+      "domanda": "Name a Pokémon",
       "risposte": [
         "Pikachu",
-        "Ash",
+        "Snorlax",
         "Charizard",
         "Bulbasaur",
         "Squirtle",
-        "Misty",
-        "Brock",
+        "Gengar",
+        "Dragonite",
         "Eevee",
         "Mewtwo",
         "Lucario"
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "domanda": "Anime featuring at least one talking animal",
+      "domanda": "Name a talking animal that appears in an anime",
       "risposte": [
         "Meowth",
         "Happy",
@@ -627,7 +627,7 @@
         "Lucy",
         "Temari",
         "Pain",
-        "Sasori"
+        "Orochimaru"
       ]
     },
     {
@@ -755,7 +755,7 @@
     {
       "domanda": "Animals that start with the letter A",
       "risposte": [
-        "Eagle",
+        "Albatross",
         "Alligator",
         "Antelope",
         "Ape",
@@ -1244,7 +1244,7 @@
         "Goat",
         "Gazelle",
         "Locust",
-        "Dolphin"
+        "Quokka"
       ]
     },
     {
@@ -1484,7 +1484,7 @@
         "Frog",
         "Panda",
         "Ladybug",
-        "Sheep"
+        "Giraffe"
       ]
     },
     {
@@ -2327,7 +2327,7 @@
         "Torres",
         "Busquets",
         "Villa",
-        "Fabregas",
+        "Fàbregas",
         "Rodri"
       ]
     },
@@ -2802,7 +2802,7 @@
         "Cristiano Ronaldo",
         "Zidane",
         "Raúl",
-        "Di Stefano",
+        "Di Stéfano",
         "Puskás",
         "Figo",
         "Roberto Carlos",
@@ -2943,7 +2943,7 @@
         "Robben",
         "Haaland",
         "Rivaldo",
-        "Cazorla"
+        "Di María"
       ]
     },
     {
@@ -3327,7 +3327,7 @@
       "domanda": "Cities located in Brazil",
       "risposte": [
         "Rio de Janeiro",
-        "Sao Paulo",
+        "São Paulo",
         "Brasilia",
         "Salvador",
         "Fortaleza",
@@ -3354,7 +3354,7 @@
       ]
     },
     {
-      "domanda": "Italian provinces or provincial capital cities",
+      "domanda": "Italian provincial capitals",
       "risposte": [
         "Florence",
         "Bologna",
@@ -3706,7 +3706,7 @@
         "Nigeria",
         "Portugal",
         "Mexico",
-        "Sweden",
+        "Jamaica",
         "Ireland",
         "Saudi Arabia",
         "India",
@@ -4291,7 +4291,7 @@
         "The Matrix",
         "Mulan",
         "Madagascar",
-        "Home Alone",
+        "Mean Girls",
         "Moana",
         "Mission: Impossible",
         "Men in Black",
@@ -4567,7 +4567,7 @@
         "J Balvin",
         "Rosalía",
         "Maluma",
-        "Jennifer Lopez",
+        "Daddy Yankee",
         "Karol G",
         "Luis Fonsi"
       ]
@@ -4620,7 +4620,7 @@
     {
       "domanda": "American rappers",
       "risposte": [
-        "Drake",
+        "50 Cent",
         "Kendrick Lamar",
         "Eminem",
         "Kanye West",
@@ -4713,7 +4713,7 @@
         "Måneskin",
         "Mahmood",
         "Il Volo",
-        "Diodato",
+        "Toto Cutugno",
         "Emma",
         "Marco Mengoni",
         "Francesco Gabbani",
@@ -5011,7 +5011,7 @@
       "domanda": "Percussion instruments",
       "risposte": [
         "Drums",
-        "Tambourine",
+        "Snare drum",
         "Maracas",
         "Xylophone",
         "Triangle",
@@ -5031,7 +5031,7 @@
         "Sampler",
         "Electric guitar",
         "Vocoder",
-        "MIDI controller",
+        "Electronic drums",
         "MIDI keyboard",
         "Electric bass",
         "Talk box"
@@ -5103,12 +5103,12 @@
         "Lady Gaga",
         "Eminem",
         "Sting",
-        "Madonna",
+        "Sia",
         "Elton John",
         "David Bowie",
         "Bob Dylan",
         "Freddie Mercury",
-        "Prince",
+        "The Weeknd",
         "Snoop Dogg"
       ]
     },
@@ -5227,7 +5227,7 @@
         "Whitney Houston",
         "Bruce Springsteen",
         "Tina Turner",
-        "Bon Jovi",
+        "Phil Collins",
         "Cyndi Lauper",
         "David Bowie"
       ]
@@ -5475,7 +5475,7 @@
       ]
     },
     {
-      "domanda": "Characters from the Super Smash Bros. series",
+      "domanda": "Characters who appear in Super Smash Bros.",
       "risposte": [
         "Kirby",
         "Fox",
@@ -5591,7 +5591,7 @@
         "Halo",
         "Diablo",
         "Moving Out",
-        "Unravel"
+        "Unravel Two"
       ]
     },
     {
@@ -5927,16 +5927,16 @@
     {
       "domanda": "Video games adapted from films or TV series",
       "risposte": [
-        "The Witcher",
+        "GoldenEye 007",
         "Harry Potter",
-        "Sonic",
-        "The Last of Us",
-        "Tomb Raider",
-        "Spider-Man",
-        "Batman",
-        "The Walking Dead",
+        "Alien: Isolation",
+        "The Simpsons: Hit & Run",
+        "South Park: The Stick of Truth",
+        "Dragon Ball Z: Budokai",
+        "Aladdin",
+        "Naruto: Ultimate Ninja Storm",
         "Game of Thrones",
-        "Lord of the Rings"
+        "TMNT: Shredder's Revenge"
       ]
     },
     {
@@ -6242,7 +6242,7 @@
       ]
     },
     {
-      "domanda": "Things you use when it rains",
+      "domanda": "Things you use or see when it rains",
       "risposte": [
         "Umbrella",
         "Raincoat",
@@ -7706,7 +7706,7 @@
         "Pepper Potts",
         "War Machine",
         "Obadiah Stane",
-        "Iron Monger",
+        "Happy Hogan",
         "Justin Hammer",
         "Crimson Dynamo",
         "Mandarin",
@@ -7733,7 +7733,7 @@
     {
       "domanda": "Characters who appear in the Captain America comics",
       "risposte": [
-        "Bucky",
+        "U.S. Agent",
         "Falcon",
         "Winter Soldier",
         "Sharon Carter",
@@ -7756,7 +7756,7 @@
         "Jay Garrick",
         "Captain Cold",
         "Gorilla Grodd",
-        "Professor Zoom",
+        "Zoom",
         "Patty Spivot"
       ]
     },
@@ -7876,7 +7876,7 @@
         "Flash",
         "Green Arrow",
         "Iron Man",
-        "Nightcrawler",
+        "Daredevil",
         "Black Panther"
       ]
     },
