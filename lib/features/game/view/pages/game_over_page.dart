@@ -592,6 +592,7 @@ class _QuestionSummaryCardState extends State<_QuestionSummaryCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainer,
